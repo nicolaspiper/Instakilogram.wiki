@@ -106,9 +106,23 @@
 |`tagged_id`|integer| not null, foreign key|
 |`tagger_id`|integer| not null, foreign key|
 
-## `hashtag`
+* `tags` are universal and don't have any "scope" users are notified and link-able on posts and comments through tags
+
+## `post_hashtag`
 
 |column name|data type| details|
 |-|-|-|
 |`id`|integer|not null, primary key|
 |`hashtag_id`|integer| not null, indexed, foreign key|
+|`post_id`| integer | not null, indexed, foreign key|
+
+## `comment_hashtag`
+
+|column name|data type| details|
+|-|-|-|
+|`id`|integer|not null, primary key|
+|`hashtag_id`|integer| not null, indexed, foreign key|
+
+* `post_id` analog is not required as Instagram does not seem to display posts with hashtags in their comments to their respective hashtag page
+
+
