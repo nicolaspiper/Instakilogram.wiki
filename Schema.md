@@ -7,6 +7,7 @@
 | `first_name`      | string    | not null                  |
 | `last_name`       | string    | optional                  |
 | `birthday`        | date      | not null                  |
+| `bio`             | text      | optional                  |
 | `email`           | email     | not null, indexed, unique |
 | `password_digest` | string    | not null                  |
 | `session_token`   | string    | not null, indexed, unique |
@@ -31,6 +32,23 @@
 * Index on `author_id, unique: true`
 * `posts` belong to a `user`
 * `author_id` is keyed to a user's `id`
+* `has_many :hashtags`
+* `has_many :tags`
+
+## `post_likes`
+
+|column name|data type| details|
+|-|-|-|
+|`id`| integer| not null, primary key|
+|`user_id`|integer| not null, indexed, foreign key|
+|`post_id`|integer| not null, indexed, foreign key|
+| `created_at`      | datetime  | not null                  |
+| `updated_at`      | datetime  | not null                  |
+
+*`user_id` references user's `id`
+* `photo_id` references photo's `id`
+* Index on `[:user_id, :likable_id]` for faster recall
+* Joins table for likes
 
 ## `comments`
 
@@ -51,14 +69,13 @@
 * comment `belongs_to` a `post`
 * comment `has_many likes`
 
-## `likes`
+## `comment_likes`
 
 |column name|data type| details|
 |-|-|-|
 |`id`| integer| not null, primary key|
 |`user_id`|integer| not null, indexed, foreign key|
-|`likeable_type`|text | not null|
-|`likable_id`|integer | not null, indexed, foreign key|
+|`comment_id`|integer | not null, indexed, foreign key|
 | `created_at`      | datetime  | not null                  |
 | `updated_at`      | datetime  | not null                  |
 
@@ -67,3 +84,31 @@
 * Index on `[:user_id, :likable_id]` for faster recall
 * Joins table for likes
 
+## `follows`
+
+|column name|data type| details|
+|-|-|-|
+|`id`| integer| not null, primary key|
+|`followed_id`| integer| not null, indexed, foreign key|
+|`follower_id`|integer| not null, indexed, foreign key|
+| `created_at`      | datetime  | not null                  |
+| `updated_at`      | datetime  | not null                  |
+
+* Joins table for follows
+
+## Bonus feature
+
+## `tags`
+
+|column name|data type| details|
+|-|-|-|
+|`id`|integer|not null, primary key|
+|`tagged_id`|integer| not null, foreign key|
+|`tagger_id`|integer| not null, foreign key|
+
+## `hashtag`
+
+|column name|data type| details|
+|-|-|-|
+|`id`|integer|not null, primary key|
+|`hashtag_id`|integer| not null, indexed, foreign key|
