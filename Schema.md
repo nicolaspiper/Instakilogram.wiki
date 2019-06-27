@@ -47,4 +47,23 @@
 * `photo_id` references a photo's `id`
 * indexed on `[:photo_id]`
 * indexed on `[:post_id]`
-*
+* comment `belongs_to` a `user`
+* comment `belongs_to` a `post`
+* comment `has_many likes`
+
+## `likes`
+
+|column name|data type| details|
+|-|-|-|
+|`id`| integer| not null, primary key|
+|`user_id`|integer| not null, indexed, foreign key|
+|`likeable_type`|text | not null|
+|`likable_id`|integer | not null, indexed, foreign key|
+| `created_at`      | datetime  | not null                  |
+| `updated_at`      | datetime  | not null                  |
+
+*`user_id` references user's `id`
+* `photo_id` references photo's `id`
+* Index on `[:user_id, :likable_id]` for faster recall
+* Joins table for likes
+
