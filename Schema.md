@@ -22,7 +22,7 @@
 
 |column name|data type| details|
 |-|-|-|
-|`id`|integer|not null|
+|`id`|integer|not null, primary key|
 |`caption`|string|optional|
 |`author_id`| integer| not null, indexed, foreign key|
 | `created_at`      | datetime  | not null                  |
@@ -31,3 +31,20 @@
 * Index on `author_id, unique: true`
 * `posts` belong to a `user`
 * `author_id` is keyed to a user's `id`
+
+## `comments`
+
+|column name|data type| details|
+|-|-|-|
+|`id`| integer| not null, primary key|
+|`body`|text| not null|
+|`user_id`|integer| not null, indexed, foreign key|
+|`post_id`|integer| not null, indexed, foreign key|
+| `created_at`      | datetime  | not null                  |
+| `updated_at`      | datetime  | not null                  |
+
+* `user_id` references a user's `id`
+* `photo_id` references a photo's `id`
+* indexed on `[:photo_id]`
+* indexed on `[:post_id]`
+*
