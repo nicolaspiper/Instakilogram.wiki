@@ -18,7 +18,7 @@
 * Index on `session_token, unique: true`
 * Including `birthday, presence: true` at model level to enforce age restrictions
 
-##`posts`
+## `posts`
 
 |column name|data type| details|
 |-|-|-|
