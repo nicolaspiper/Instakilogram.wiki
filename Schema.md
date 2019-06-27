@@ -16,4 +16,4 @@
 * Index on `username, unique: true`
 * Index on `email, unique: true`
 * Index on `session_token, unique: true`
-* Including birthday to make age restrictions
+* Including `birthday, presence: true` at model level to enforce age restrictions
