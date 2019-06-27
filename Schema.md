@@ -96,7 +96,7 @@
 
 * Joins table for follows
 
-## Bonus feature
+## Bonus features
 
 ## `tags`
 
