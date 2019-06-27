@@ -17,3 +17,17 @@
 * Index on `email, unique: true`
 * Index on `session_token, unique: true`
 * Including `birthday, presence: true` at model level to enforce age restrictions
+
+##`posts`
+
+|column name|data type| details|
+|-|-|-|
+|`id`|integer|not null|
+|`caption`|string|optional|
+|`author_id`| integer| not null, indexed, foreign key|
+| `created_at`      | datetime  | not null                  |
+| `updated_at`      | datetime  | not null                  |
+
+* Index on `author_id, unique: true`
+* `posts` belong to a `user`
+* `author_id` is keyed to a user's `id`
