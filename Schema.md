@@ -42,7 +42,7 @@
 * `author_id` is keyed to a user's `id`
 
 
-# `Posts` associations
+## `Posts` associations
 
 * `belongs_to :user`
 * `has_many :hashtags`
@@ -83,7 +83,7 @@
 * indexed on `[:photo_id]`
 * indexed on `[:post_id]`
 
-# `Comments` associations
+## `Comments` associations
 
 * `belongs_to :user`
 * `belongs_to :post`
