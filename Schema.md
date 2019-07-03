@@ -11,8 +11,8 @@
 | `email`           | email     | not null, indexed, unique |
 | `password_digest` | string    | not null                  |
 | `session_token`   | string    | not null, indexed, unique |
-| `created_at`      | datetime  | not null                  |
-| `updated_at`      | datetime  | not null                  |
+| `created`      | datetime  | not null                  |
+| `updated`      | datetime  | not null                  |
 
 * Index on `username, unique: true`
 * Index on `email, unique: true`
@@ -35,8 +35,8 @@
 |`id`|integer|not null, primary key|
 |`caption`|string|optional|
 |`author_id`| integer| not null, indexed, foreign key|
-| `created_at`      | datetime  | not null                  |
-| `updated_at`      | datetime  | not null                  |
+| `created`      | datetime  | not null                  |
+| `updated`      | datetime  | not null                  |
 
 * Index on `author_id, unique: true`
 * `author_id` is keyed to a user's `id`
@@ -57,8 +57,8 @@
 |`id`| integer| not null, primary key|
 |`user_id`|integer| not null, indexed, foreign key|
 |`post_id`|integer| not null, indexed, foreign key|
-| `created_at`      | datetime  | not null                  |
-| `updated_at`      | datetime  | not null                  |
+| `created`      | datetime  | not null                  |
+| `updated`      | datetime  | not null                  |
 
 * Index on `[:user_id, :likable_id]` for faster recall
 * Joins table for likes
@@ -77,8 +77,8 @@
 |`body`|text| not null|
 |`user_id`|integer| not null, indexed, foreign key|
 |`post_id`|integer| not null, indexed, foreign key|
-| `created_at`      | datetime  | not null                  |
-| `updated_at`      | datetime  | not null                  |
+| `created`      | datetime  | not null                  |
+| `updated`      | datetime  | not null                  |
 
 * indexed on `[:photo_id]`
 * indexed on `[:post_id]`
@@ -96,8 +96,8 @@
 |`id`| integer| not null, primary key|
 |`user_id`|integer| not null, indexed, foreign key|
 |`comment_id`|integer | not null, indexed, foreign key|
-| `created_at`      | datetime  | not null                  |
-| `updated_at`      | datetime  | not null                  |
+| `created`      | datetime  | not null                  |
+| `updated`      | datetime  | not null                  |
 
 * Index on `[:user_id, :likable_id]` for faster recall
 * Joins table for likes
@@ -114,8 +114,8 @@
 |`id`| integer| not null, primary key|
 |`followed_id`| integer| not null, indexed, foreign key|
 |`follower_id`|integer| not null, indexed, foreign key|
-| `created_at`      | datetime  | not null                  |
-| `updated_at`      | datetime  | not null                  |
+| `created`      | datetime  | not null                  |
+| `updated`      | datetime  | not null                  |
 
 * Joins table for follows
 
