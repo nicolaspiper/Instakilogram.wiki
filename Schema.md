@@ -124,7 +124,7 @@
 * `belongs_to :follower`
 * `belongs_to :followed`
 
-## Bonus features
+# Bonus features
 
 ## `Tags`
 
