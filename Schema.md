@@ -8,7 +8,7 @@
 | `website`         | string    | optional, unique          |
 | `birthday`        | date      | not null                  |
 | `bio`             | text      | optional                  |
-| `email`           | email     | not null, indexed, unique |
+| `email`           | string    | not null, indexed, unique |
 | `password_digest` | string    | not null                  |
 | `session_token`   | string    | not null, indexed, unique |
 | `created`      | datetime  | not null                  |
@@ -18,6 +18,7 @@
 * Index on `email, unique: true`
 * Index on `session_token, unique: true`
 * Including `birthday, presence: true` at model level to enforce age restrictions
+* `email` will be validated with Regex at the model level
 
 ## `Users` associations
 
