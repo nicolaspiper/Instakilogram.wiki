@@ -1,11 +1,11 @@
-## `users`
+## `Users`
 
 | column name     | data type | details                   |
 |-----------------|-----------|---------------------------|
 | `id`              | integer   | not null, primary key     |
 | `username`        | string    | not null, indexed, unique |
-| `first_name`      | string    | not null                  |
-| `last_name`       | string    | optional                  |
+| `name`.           | string    | not null                  |
+| `website`         | string    | optional, unique          |
 | `birthday`        | date      | not null                  |
 | `bio`             | text      | optional                  |
 | `email`           | email     | not null, indexed, unique |
@@ -19,7 +19,16 @@
 * Index on `session_token, unique: true`
 * Including `birthday, presence: true` at model level to enforce age restrictions
 
-## `posts`
+## `Users` associations
+
+* `has_many :posts`
+* `has_many :comments`
+* `has_many :tags`
+* `has_many :tagged`
+* `has_many :post_likes`
+* `has_many :comment_likes`
+
+## `Posts`
 
 |column name|data type| details|
 |-|-|-|
@@ -30,12 +39,18 @@
 | `updated_at`      | datetime  | not null                  |
 
 * Index on `author_id, unique: true`
-* `posts` belong to a `user`
 * `author_id` is keyed to a user's `id`
+
+
+# `Posts` associations
+
+* `belongs_to :user`
 * `has_many :hashtags`
 * `has_many :tags`
+* `has_many :post_likes`
+* `has_many :comments`
 
-## `post_likes`
+## `Post_likes`
 
 |column name|data type| details|
 |-|-|-|
@@ -45,12 +60,16 @@
 | `created_at`      | datetime  | not null                  |
 | `updated_at`      | datetime  | not null                  |
 
-*`user_id` references user's `id`
-* `photo_id` references photo's `id`
 * Index on `[:user_id, :likable_id]` for faster recall
 * Joins table for likes
 
-## `comments`
+## `Post_like` associations
+
+* `belongs_to :user`
+* `belongs_to :post`
+
+
+## `Comments`
 
 |column name|data type| details|
 |-|-|-|
@@ -61,15 +80,16 @@
 | `created_at`      | datetime  | not null                  |
 | `updated_at`      | datetime  | not null                  |
 
-* `user_id` references a user's `id`
-* `photo_id` references a photo's `id`
 * indexed on `[:photo_id]`
 * indexed on `[:post_id]`
-* comment `belongs_to` a `user`
-* comment `belongs_to` a `post`
-* comment `has_many likes`
 
-## `comment_likes`
+# `Comments` associations
+
+* `belongs_to :user`
+* `belongs_to :post`
+* `has_many :likes`
+
+## `Comment_likes`
 
 |column name|data type| details|
 |-|-|-|
@@ -79,12 +99,15 @@
 | `created_at`      | datetime  | not null                  |
 | `updated_at`      | datetime  | not null                  |
 
-*`user_id` references user's `id`
-* `photo_id` references photo's `id`
 * Index on `[:user_id, :likable_id]` for faster recall
 * Joins table for likes
 
-## `follows`
+## `Comment_likes`
+
+* `belongs_to :user`
+* `belongs_to :comment`
+
+## `Follows`
 
 |column name|data type| details|
 |-|-|-|
@@ -96,9 +119,14 @@
 
 * Joins table for follows
 
+## `Follows` associations
+
+* `belongs_to :follower`
+* `belongs_to :followed`
+
 ## Bonus features
 
-## `tags`
+## `Tags`
 
 |column name|data type| details|
 |-|-|-|
@@ -108,7 +136,7 @@
 
 * `tags` are universal and don't have any "scope" users are notified and link-able on posts and comments through tags
 
-## `post_hashtag`
+## `Post_hashtag`
 
 |column name|data type| details|
 |-|-|-|
@@ -116,7 +144,7 @@
 |`hashtag_id`|integer| not null, indexed, foreign key|
 |`post_id`| integer | not null, indexed, foreign key|
 
-## `comment_hashtag`
+## `Comment_hashtag`
 
 |column name|data type| details|
 |-|-|-|
@@ -124,5 +152,4 @@
 |`hashtag_id`|integer| not null, indexed, foreign key|
 
 * `post_id` analog is not required as Instagram does not seem to display posts with hashtags in their comments to their respective hashtag page
-
 
