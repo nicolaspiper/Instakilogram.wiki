@@ -22,4 +22,10 @@
   * `PATCH` Controller Action `api/comment#update` Route `/api/comment/:comment_id` updates edited comment in database
   * `DELETE` Controller Action `api/comments#destroy` Route `/api/comment/:comment_id` deletes comment
 ## `post_likes`
+ * `GET` Controller Action `api/post_likes#index` Route `/api/post_likes` gets all post_likes (will later only be post_likes of the current posts that are shown)
+  * `POST` Controller Action `api/post_likes/:post_id#create` Route `/api/post_likes` creates new post_likes relationship between two users
+  * `DELETE` Controller Action `api/post_likes/:post_id#destroy` Route `/api/post_likes/:post_id` deletes post_likes relationship
 ## `comment_likes`
+ * `GET` Controller Action `api/comment_likes#index` Route `/api/comment_likes` gets all comment_likes (will later only be comment_likes of the current comments that are shown)
+  * `POST` Controller Action `api/comment_likes/:comment_id#create` Route `/api/comment_likes` creates new comment_like relationship between two users
+  * `DELETE` Controller Action `api/comment_likes/:comment_id#destroy` Route `/api/comment_likes/:comment_id` deletes comment_likes relationship
