@@ -1,6 +1,6 @@
-# `Root.jsx` 
+## `Root.jsx` 
 * Routes to `<App/>`
-# `App.jsx`
+## `App.jsx`
 * Routes to:
    * `<AuthRoute path="/login" component={LogInFormContainer} />`
    * `<AuthRoute path="/signup" component={SignUpFormContainer} />`
