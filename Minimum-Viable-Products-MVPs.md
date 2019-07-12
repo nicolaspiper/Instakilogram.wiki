@@ -34,26 +34,30 @@ The following list are the MVPs that I will do to make this project a reality an
 
 ## 5. Comments 
 
-
-
-A commenting system should be in place for users to be able to comment on their posts as well as others' posts. 
+* Ability to leave comments on any post 
+* Ability to reply to comments
+* Ability to like comments
 
 ## 6. Likes
 
-A liking system that allows users to like other users' images.
+* Ability to like images and view number of likes
+* Ability to see which users like a photo
+
 
 ## 7. Follows/Friends
 
-The ability to follow or friend another user and further customize the feed to include only those posts of other users which the logged in user has followed. A search feature needs to be implemented as well to allow for users to find other users to follow.
+* Ability to follow and be followed
+   * New Posts Index page will contain only posts of accounts a user follows
+   * Search bar feature needs to be implemented to find other users to follow
 
 ## Bonus Features
 
 ## 8. Hashtag system 
 
-Allow users to search for all posts with captions that contain the searched hashtag.
+* Searchable/Filterable Posts page containing only posts with that hashtag in their caption
 
 ## 9. Mentions 
 
-Allow users to tag other users which notifies the other user of the mention and links them to the post. 
-
+* Allows users to tag other users in posts and comments
+   * Notifies tagged user of the tagging, links to tagged post
 
