@@ -16,5 +16,10 @@
   * `GET` Controller Action `api/posts#show` Route `/api/post/:post_id` fetches post
   * `DELETE` Controller Action `api/posts#destroy` Route `/api/post/:post_id` deletes post
 ## `comments`
+ * `GET` Controller Action `api/comments#index` Route `/api/comments` gets all comments (will later only be comments made on shown posts)
+  * `POST` Controller Action `api/comments#create` Route `/api/comments` creates new comment
+  * `GET` Controller Action `api/comments#edit` Route `/api/comment/:comment_id/edit` edit a comment
+  * `PATCH` Controller Action `api/comment#update` Route `/api/comment/:comment_id` updates edited comment in database
+  * `DELETE` Controller Action `api/comments#destroy` Route `/api/comment/:comment_id` deletes comment
 ## `post_likes`
 ## `comment_likes`
