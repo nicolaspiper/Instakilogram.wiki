@@ -20,19 +20,17 @@ The following list are the MVPs that I will do to make this project a reality an
 
 ## 4. Images/Posts
 
-A feed for users to go through that contains posts from other users that includes an image, the poster's name, a caption, likes, and a comments section along with other basic CrUD actions.
-
-* #Ability to:
-* Create a Post that contains an image
-* Update a Post and its fields
-* Delete a Post
-* #A Post includes:
-* Posters name
-* Caption
-* Image
-* #A Post has:
-* Comments
-* Likes
+* Ability to:
+   * Create a Post that contains an image
+   * Update a Post and its fields
+   * Delete a Post
+* A Post includes:
+   * Posters name
+   * Caption
+   * Image
+* A Post has:
+   * Comments
+   * Likes
 
 ## 5. Comments 
 
