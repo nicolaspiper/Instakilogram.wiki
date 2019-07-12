@@ -2,21 +2,41 @@ The following list are the MVPs that I will do to make this project a reality an
 
 ## 1. User Authentication
 
-Functioning Registration, error rendering, login, logout capability along with all appropriate styling.
+* Registration 
+* Error rendering
+* Login
+* Logout 
 
 ## 2. Pushing my App to Heroku
 
-My app should be accessible for others to see and use, ensuring the functionality of my code and providing something for recruiters to see when looking through my portfolio.
+* Bug-free app
+* Dynos are running to make loading of my page fast and reliable
+* No broken links, full functionality
 
 ## 3. READ ME page
 
-My code should have a read me with all pertinent information related to the codebase of my app as well as an overview of functionality. 
+* Contains pertinent information related to codebase
+* Overview of functionality
 
 ## 4. Images/Posts
 
 A feed for users to go through that contains posts from other users that includes an image, the poster's name, a caption, likes, and a comments section along with other basic CrUD actions.
 
+* #Ability to:
+* Create a Post that contains an image
+* Update a Post and its fields
+* Delete a Post
+* #A Post includes:
+* Posters name
+* Caption
+* Image
+* #A Post has:
+* Comments
+* Likes
+
 ## 5. Comments 
+
+
 
 A commenting system should be in place for users to be able to comment on their posts as well as others' posts. 
 
@@ -37,6 +57,5 @@ Allow users to search for all posts with captions that contain the searched hash
 ## 9. Mentions 
 
 Allow users to tag other users which notifies the other user of the mention and links them to the post. 
-
 
 
