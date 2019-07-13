@@ -6,10 +6,10 @@ Check out the site here: [Instakilogram](instakilogramme.herokuapp.com)
 
 This wiki features the following sections:
 * [Minimum Viable Product (MVP) list](https://github.com/nicolaspiper/Instakilogram/wiki/Minimum-Viable-Products-MVPs)
-* Database Schema
-* Sample State
-* Backend Routes
-* Frontend Routes
+* [Database Schema](https://github.com/nicolaspiper/Instakilogram/wiki/Schema)
+* [Sample State](https://github.com/nicolaspiper/Instakilogram/wiki/Sample-State)
+* [Backend Routes](https://github.com/nicolaspiper/Instakilogram/wiki/Backend-Routes)
+* [Frontend Routes](https://github.com/nicolaspiper/Instakilogram/wiki/Frontend-Routes)
 
 
 
